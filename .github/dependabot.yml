@@ -22,9 +22,9 @@ updates:
       - "dependencies"
       - "docker"
     ignore:
-      # kokoro-onnx (core TTS dependency) is not yet compatible with Python 3.13+; pin max to 3.12
+      # Python 3.13 is verified (tests + docker build); 3.14 is not yet verified with kokoro-onnx and its native dependencies
       - dependency-name: "python"
-        versions: [">=3.13"]
+        versions: [">=3.14"]
 
   # GitHub Actions (workflows)
   - package-ecosystem: "github-actions"

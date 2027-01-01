@@ -2,7 +2,7 @@
 
 > **Role in Jota ecosystem:** TTS streaming microservice. WebSocket receives LLM tokens and emits PCM16 audio; Wyoming TCP (port 20424) lets Home Assistant use it as native TTS. The gateway `jota-gateway` connects to this service per voice session.
 >
-> Part of [Jota-project](https://github.com/Jota-project). See [`ARCHITECTURE.md`](https://github.com/Jota-project/.github/blob/main/ARCHITECTURE.md) for the full system map.
+> Part of [Fogar Home](https://github.com/fogarhome). See [`ARCHITECTURE.md`](https://github.com/fogarhome/.github/blob/main/ARCHITECTURE.md) for the full system map.
 
 ---
 
@@ -768,26 +768,26 @@ Tests are also run automatically via GitHub Actions on every push and pull reque
 
 | # | Description | Notes |
 |---|---|---|
-| [#16](https://github.com/Jota-project/jota-speaker/issues/16) | SSE/Realtime endpoint | Covered by WebSocket + Wyoming. No immediate need. |
-| [#17](https://github.com/Jota-project/jota-speaker/issues/17) | Configurable bitrate | Speculative — no known need yet. |
-| [#21](https://github.com/Jota-project/jota-speaker/issues/21) | Chatterbox TTS engine | GPU-powered alternative to Kokoro. Benchmark pending. |
+| [#16](https://github.com/fogarhome/jota-speaker/issues/16) | SSE/Realtime endpoint | Covered by WebSocket + Wyoming. No immediate need. |
+| [#17](https://github.com/fogarhome/jota-speaker/issues/17) | Configurable bitrate | Speculative — no known need yet. |
+| [#21](https://github.com/fogarhome/jota-speaker/issues/21) | Chatterbox TTS engine | GPU-powered alternative to Kokoro. Benchmark pending. |
 
 ### Won't do
 
 | # | Description | Reason |
 |---|---|---|
-| [#15](https://github.com/Jota-project/jota-speaker/issues/15) | Honor `instructions` field | Kokoro doesn't expose style/tone modifiers. Accepted but has no effect. |
+| [#15](https://github.com/fogarhome/jota-speaker/issues/15) | Honor `instructions` field | Kokoro doesn't expose style/tone modifiers. Accepted but has no effect. |
 
 ### Changelog (selected PRs)
 
 | PR | Description |
 |---|---|
-| [#23](https://github.com/Jota-project/jota-speaker/pull/23) | Buffered response mode (`stream: bool`) |
-| [#20](https://github.com/Jota-project/jota-speaker/pull/20) | Fase 3 — per-request voice/speed, GET /v1/voices |
-| [#11](https://github.com/Jota-project/jota-speaker/pull/11) | MP3, Opus, AAC, FLAC encoders (64 kbps CBR) |
-| [#9](https://github.com/Jota-project/jota-speaker/pull/9) | OpenAI-compatible POST /v1/audio/speech |
-| [#6](https://github.com/Jota-project/jota-speaker/pull/6) | Barge-in (<100 ms interrupt) |
-| [#4](https://github.com/Jota-project/jota-speaker/pull/4) | Spanish normalizer, robustness & teardown |
+| [#23](https://github.com/fogarhome/jota-speaker/pull/23) | Buffered response mode (`stream: bool`) |
+| [#20](https://github.com/fogarhome/jota-speaker/pull/20) | Fase 3 — per-request voice/speed, GET /v1/voices |
+| [#11](https://github.com/fogarhome/jota-speaker/pull/11) | MP3, Opus, AAC, FLAC encoders (64 kbps CBR) |
+| [#9](https://github.com/fogarhome/jota-speaker/pull/9) | OpenAI-compatible POST /v1/audio/speech |
+| [#6](https://github.com/fogarhome/jota-speaker/pull/6) | Barge-in (<100 ms interrupt) |
+| [#4](https://github.com/fogarhome/jota-speaker/pull/4) | Spanish normalizer, robustness & teardown |
 
 ## Licencia
 

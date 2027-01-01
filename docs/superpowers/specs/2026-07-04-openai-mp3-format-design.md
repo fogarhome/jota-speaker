@@ -10,7 +10,7 @@ PR #8 shipped a streaming, OpenAI-compatible `POST /v1/audio/speech` MVP support
 
 Two adjacent questions came up during brainstorming and were deliberately pushed out of scope:
 
-- **Buffered (Content-Length) response mode**: real OpenAI has no `stream` field on this endpoint — the wire behavior is always chunked; a client choosing to buffer is a client-side decision, not a server mode. Since jota-speaker's existing chunked implementation already matches that behavior, no work is needed to "match OpenAI" here. Tracked for future reconsideration (e.g. if a strict player needs an exact `Content-Length`) in [issue #9](https://github.com/Jota-project/jota-speaker/issues/9).
+- **Buffered (Content-Length) response mode**: real OpenAI has no `stream` field on this endpoint — the wire behavior is always chunked; a client choosing to buffer is a client-side decision, not a server mode. Since jota-speaker's existing chunked implementation already matches that behavior, no work is needed to "match OpenAI" here. Tracked for future reconsideration (e.g. if a strict player needs an exact `Content-Length`) in [issue #9](https://github.com/fogarhome/jota-speaker/issues/9).
 - **`opus`/`flac`/`aac`, `GET /v1/models`, honoring `voice`/`speed`, SSE realtime**: separate gaps from the PR #8 "Out of MVP" list, each to get its own spec.
 
 ## Goal
@@ -22,7 +22,7 @@ A client sending `response_format: "mp3"` gets a valid, streamed MP3 (64 kbps CB
 - `opus`, `flac`, `aac` — same pattern, separate follow-up PRs.
 - Configurable bitrate — fixed at 64 kbps CBR for this iteration.
 - Recovering a mid-stream ffmpeg crash into a clean JSON error — once the 200 is committed, a failure truncates the stream (matches the existing documented limitation for wav/pcm).
-- Buffered/Content-Length response mode (see [issue #9](https://github.com/Jota-project/jota-speaker/issues/9)).
+- Buffered/Content-Length response mode (see [issue #9](https://github.com/fogarhome/jota-speaker/issues/9)).
 
 ## Architecture
 
